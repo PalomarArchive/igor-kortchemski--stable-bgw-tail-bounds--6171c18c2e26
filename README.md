@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/igor-kortchemski/stable-bgw-tail-bounds/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/stable-bgw-tail-bounds/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
 
-December 2026: a local build, the axiom check and a local run of the Comparator tools passed on
-these Lean sources (see [Verify](#verify)). The official Palomar preflight has not been run. The CI
+December 2026: the CI build with its axiom check and the official Palomar full mechanical preflight
+passed on commit `96c230c`; later commits change only documentation (see [Verify](#verify)). The CI
 badge shows the build of the current `main`.
 
 Lean 4 and Mathlib formalization of *Sub-exponential tail bounds for conditioned stable
@@ -103,9 +103,14 @@ To compare the Challenge with the Solution, run `python3 -I scripts/local_compar
 (the output folder must lie outside the clone and be new or empty). The script checks that the
 declarations of [comparator.json](comparator.json) match and use only the permitted axioms, and
 replays the Solution in `leanchecker` and NanoDa. It runs without the Linux sandbox of
-`lake comparator` and is not an official Palomar report. The
+`lake comparator` and is not an official Palomar report; it passed on commit `b3db6f8`, which has the
+same Lean files. The
 [CI workflow](.github/workflows/lean_action_ci.yml) runs the build, elaborates the Challenge and
-checks the axioms of the 39 statements; it does not run Comparator. To browse the code, open the
+checks the axioms of the 39 statements; it does not run Comparator. The
+[preflight](https://github.com/igor-kortchemski/stable-bgw-tail-bounds/actions/runs/50127721178)
+(profile `palomar-standard-v1`, request `dgrme2s4bink`) compares the same six statements and replays
+the Solution in independent kernels; it is the maintainer's own check, distinct from Palomar's
+verification of a submitted commit. To browse the code, open the
 cloned folder in VS Code with the Lean 4 extension.
 
 ## How it was made

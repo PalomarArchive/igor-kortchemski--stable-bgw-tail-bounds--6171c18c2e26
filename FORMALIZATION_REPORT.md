@@ -134,11 +134,16 @@ Checks made in December 2026 on the current Lean sources:
 - **Axioms:** each of the 39 statements depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - **Statements:** approved by the author before the proofs were written, then fixed; a check of their
   elaborated types and definitions passes on the final sources.
-- **Comparator:** a local run compares `Challenge.lean`, which imports only Mathlib, with
+- **Comparator:** a local run on commit `b3db6f8`, which has the same Lean files, compares `Challenge.lean`, which imports only Mathlib, with
   `Solution.lean` on Theorems 1 to 5 and `theorem20_graph`: statements and every definition they reach
   match, only permitted axioms are used, and the replays in `leanchecker` and NanoDa pass. This is not
   an official Palomar report.
-- **Not run when this was written:** the official Palomar preflight. The CI status is shown in the README.
+- **CI:** the build with warnings as errors and the axiom check of the 39 statements passed on commit
+  `96c230c`.
+- **Palomar preflight:** the official full mechanical preflight (profile `palomar-standard-v1`, request
+  `dgrme2s4bink`) passed on commit `96c230c`, with one warning: the Challenge is longer than the
+  preferred 300 lines. It is distinct from Palomar's own verification of a submitted commit. Later
+  commits change only documentation.
 - **Review:** independent fidelity reviews by agents covering all 39 statements, and blind read-backs of
   Theorems 1 to 5, 9, 12, 17 and 20 and of Corollary 13; after the proofs, an audit by an agent that had
   not written them, covering Theorems 1 to 5, 9, 12, 17 and 20, Corollary 13, Remarks 14 and 25 and

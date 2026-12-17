@@ -129,7 +129,11 @@ review:
     these ten results, of Remarks 14 and 25 and of every corrected statement
     were audited by an agent that had not written them. A local run of the
     Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
-    replay) passed. The official Palomar preflight has not been run.
+    replay) passed on commit b3db6f8. CI and the official Palomar full mechanical
+    preflight (profile palomar-standard-v1, request dgrme2s4bink) passed on commit
+    96c230c, which has the same Lean files; later commits change only
+    documentation. The preflight is distinct from Palomar's own verification of a
+    submitted commit.
 alignment:
   namespace: StableBGWTailBounds
   statements:
