@@ -1,8 +1,10 @@
 # Sub-exponential tail bounds for conditioned stable Bienaymé–Galton–Watson trees
 
-Status, December 2026: the repository is a release candidate. The build, the axiom check and a
-local run of the Comparator tools passed on the same Lean sources (see [Verify](#verify)); the CI
-workflow and the official Palomar preflight have not been run.
+[![CI](https://github.com/igor-kortchemski/stable-bgw-tail-bounds/actions/workflows/lean_action_ci.yml/badge.svg?branch=main)](https://github.com/igor-kortchemski/stable-bgw-tail-bounds/actions/workflows/lean_action_ci.yml?query=branch%3Amain)
+
+December 2026: a local build, the axiom check and a local run of the Comparator tools passed on
+these Lean sources (see [Verify](#verify)). The official Palomar preflight has not been run. The CI
+badge shows the build of the current `main`.
 
 Lean 4 and Mathlib formalization of *Sub-exponential tail bounds for conditioned stable
 Bienaymé–Galton–Watson trees* by Igor Kortchemski

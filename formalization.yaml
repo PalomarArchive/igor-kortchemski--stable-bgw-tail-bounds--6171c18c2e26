@@ -124,13 +124,12 @@ review:
     - Claude and GPT statement audit agents
     - Claude read-back and proof audit agents
   notes: >-
-    The statements had independent audits, and Theorems 1 to 5, 9, 12, 17
-    and 20 and Corollary 13 blind read-backs, then
-    the author's approval. The proofs of Theorems 1 to 5, 9, 12, 17 and 20, of
-    Corollary 13, of Remarks 14 and 25 and of every corrected statement were
-    audited by an agent that had not written them. A local run of the Comparator tools (statement comparison, axiom check,
-    leanchecker and NanoDa replay) passed; CI and the official Palomar preflight
-    have not been run.
+    The statements had independent audits, and Theorems 1 to 5, 9, 12, 17 and 20
+    and Corollary 13 blind read-backs, then the author's approval. The proofs of
+    these ten results, of Remarks 14 and 25 and of every corrected statement
+    were audited by an agent that had not written them. A local run of the
+    Comparator tools (statement comparison, axiom check, leanchecker and NanoDa
+    replay) passed. The official Palomar preflight has not been run.
 alignment:
   namespace: StableBGWTailBounds
   statements:

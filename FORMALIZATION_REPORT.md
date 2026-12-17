@@ -128,7 +128,7 @@ Misprints that affect no statement are not listed.
 
 ## Verification
 
-Checks made in December 2026 on the Lean sources of this candidate:
+Checks made in December 2026 on the current Lean sources:
 
 - **Build:** `lake build --wfail StableBGWTailBounds Solution` passes.
 - **Axioms:** each of the 39 statements depends only on `propext`, `Classical.choice` and `Quot.sound`.
@@ -138,9 +138,8 @@ Checks made in December 2026 on the Lean sources of this candidate:
   `Solution.lean` on Theorems 1 to 5 and `theorem20_graph`: statements and every definition they reach
   match, only permitted axioms are used, and the replays in `leanchecker` and NanoDa pass. This is not
   an official Palomar report.
-- **Not run:** the CI workflow and the official Palomar preflight.
+- **Not run when this was written:** the official Palomar preflight. The CI status is shown in the README.
 - **Review:** independent fidelity reviews by agents covering all 39 statements, and blind read-backs of
   Theorems 1 to 5, 9, 12, 17 and 20 and of Corollary 13; after the proofs, an audit by an agent that had
   not written them, covering Theorems 1 to 5, 9, 12, 17 and 20, Corollary 13, Remarks 14 and 25 and
-  every corrected statement. These are
-  not human peer review, and no human line-by-line review of the proofs is claimed.
+  every corrected statement. These are not human peer review, and no human line-by-line review of the proofs is claimed.
