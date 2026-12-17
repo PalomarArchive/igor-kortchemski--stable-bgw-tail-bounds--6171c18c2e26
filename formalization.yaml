@@ -1,0 +1,263 @@
+# Metadata of the formalization, schema v0.4.
+version: v0.4
+project:
+  name: Sub-exponential tail bounds for conditioned stable Bienaymé–Galton–Watson trees
+  description: >-
+    Lean 4 formalization of the 25 numbered results of the paper of the same
+    title by Igor Kortchemski. Let μ be a critical offspring law, with μ(1) ≠ 1,
+    in the domain of attraction of a stable law of index α in (1,2], with scaling
+    sequence (B_n), and let t_n be a Bienaymé–Galton–Watson tree with offspring
+    law μ conditioned on having n vertices, for the n for which this makes sense.
+    Six results are compared with a Mathlib-only statement file. For u ≥ 0, with
+    constants that do not depend on n or u, the width exceeds u B_n with
+    probability at most C₁ exp(−C₂ u^γ) for every 0 < γ < α/(α−1) (Theorem 1), the
+    height exceeds u n/B_n with probability at most C₁ exp(−C₂ u^δ) for every
+    0 < δ < α (Theorem 2), and the maximum outdegree exceeds u B_n with
+    probability at most C₁ exp(−C₂ u^δ) for every 0 < δ < α/(α−1) (Theorem 3).
+    Both tails of the maximum outdegree of a forest of at most M B_n trees
+    conditioned on its total size are bounded for aperiodic μ, with constants
+    that depend on M (Theorem 4). For u ≥ η > 0 and 0 < γ < α−1, generation
+    u n/B_n, rounded up, is nonempty with fewer than v B_n vertices with
+    probability at most C₁ v^γ, with a constant that depends on η and γ
+    (Theorem 5). The maximum degree of a uniform non-crossing tree with n ≥ 2
+    vertices is within c log₃ log₃ n of log₃ n + log₃ log₃ n, for every c > 0,
+    with explicit orders for both error probabilities (Theorem 20). The
+    repository also proves the other numbered results, among them the law of the
+    supremum of the stable bridge (Theorem 12) and its tail (Corollary 13).
+  authors:
+    - Igor Kortchemski
+  license: Apache-2.0
+  responsible_maintainers:
+    - Igor Kortchemski
+classification:
+  arxiv: [math.PR]
+  msc2020: [60J80, 05C05, 05C07, 60F05, 60G52]
+sources:
+  - title: Sub-exponential tail bounds for conditioned stable Bienaymé–Galton–Watson trees
+    authors: [Igor Kortchemski]
+    id: arXiv:1504.04358v2
+    type: paper
+    location: https://arxiv.org/abs/1504.04358v2
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      Published as Probab. Theory Relat. Fields 168 (2017), 1–40,
+      doi:10.1007/s00440-016-0704-6, with the same numbering of results. The paper
+      is not redistributed in this repository and is not covered by the code
+      license. Corrections to the paper are listed in FORMALIZATION_REPORT.md.
+related_formalizations:
+  - id: https://github.com/igor-kortchemski/random-trees-lean
+    relationship: builds-on
+    note: >-
+      The random-trees library by Igor Kortchemski (Apache-2.0), a Lake Git
+      dependency pinned at v1.1.0, commit 099711584b85c3fbd80ed0601fe9f370fe074f5f.
+      Theorems 1, 2, 3, 5, 9 and 17, Propositions 6 and 8, Corollary 7 and Lemmas
+      21 to 24 are proved there and restated here in the paper's form; Theorem 4
+      is adapted from a theorem of that library. The Challenge restates the
+      definitions it needs with Mathlib imports only.
+status:
+  scope: >-
+    The compared targets, listed in comparator.json and restated in
+    Challenge.lean, are Theorems 1 to 5 and Theorem 20 for the maximum degree of
+    the graph. The Challenge imports only Mathlib and restates every definition
+    these statements reach; its only holes are the six statements, excluded from
+    the counts below. The repository proves the 25 numbered results of the paper,
+    as 39 Lean statements, except the last sentence of Remark 25 (optimality of
+    the exponent α − 1 in Theorem 5). The results other than the six targets,
+    including Theorem 12 and Corollary 13, are proved but not compared.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: StableBGWTailBounds.theorem1
+      file: StableBGWTailBounds/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableBGWTailBounds.theorem2
+      file: StableBGWTailBounds/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableBGWTailBounds.theorem3
+      file: StableBGWTailBounds/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableBGWTailBounds.theorem4
+      file: StableBGWTailBounds/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableBGWTailBounds.theorem5
+      file: StableBGWTailBounds/Statements.lean
+      comparator_config: comparator.json
+    - declaration: StableBGWTailBounds.theorem20_graph
+      file: StableBGWTailBounds/Statements.lean
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      models: [Claude, Kimi, GPT]
+      framework: Claude Code coordinator with Claude, Kimi and GPT agents
+      tool_setup: >-
+        Lean 4.35.0, Mathlib v4.35.0 and random-trees-lean v1.1.0. Statements were
+        drafted, read back and audited by agents; the author approved them before
+        proof work, and they were then fixed. Every proof was checked against
+        these statements.
+      prompting_notes: >-
+        Formalize every numbered result of the paper, preserving hypotheses,
+        quantifiers and boundary cases; when a printed statement is false, prove
+        the corrected statement and record the correction.
+  notes: >-
+    The code and documentation were produced with AI assistance under the
+    direction of Igor Kortchemski, the author of the paper. Agent audits are not
+    human peer review, and no human line-by-line review of the proofs is claimed.
+fidelity:
+  divergences: >-
+    Theorem 20 is proved for n ≥ 2 instead of n ≥ 1, since log₃ log₃ 1 is not
+    defined, both for the maximum outdegree of the tree rooted at its first vertex
+    and for the maximum degree of the graph. Lemma 22 has a constant that the
+    paper omits; Corollary 7 (ii) fixes η > 0; Remark 25 bounds a probability,
+    with a constant. In Theorem 5 and Corollary 7 the generation u n / B_n is
+    rounded up. Aperiodicity of μ is assumed only in Theorem 4, Proposition 18 and
+    Corollary 19; the results on conditioned objects are stated when the
+    conditioning event has positive probability. Theorem 12 is proved with the
+    stable process instead of the paper's discrete approximation. The proofs
+    imported from the library are not compared with those of the paper.
+    FORMALIZATION_REPORT.md records the differences and the corrections.
+review:
+  status: agent-audited; statements approved by the author; proofs kernel-checked, not human-reviewed
+  reviewers:
+    - Claude and GPT statement audit agents
+    - Claude read-back and proof audit agents
+  notes: >-
+    The statements had independent audits and the main ones blind read-backs, then
+    the author's approval. The proofs of the main results, of Remarks 14 and 25
+    and of every corrected statement were audited by an agent that had not written
+    them. A local run of the Comparator tools (statement comparison, axiom check,
+    leanchecker and NanoDa replay) passed; CI and the official Palomar preflight
+    have not been run.
+alignment:
+  namespace: StableBGWTailBounds
+  statements:
+    - source: Theorem 1
+      lean: StableBGWTailBounds.theorem1
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Theorem 2
+      lean: StableBGWTailBounds.theorem2
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Theorem 3
+      lean: StableBGWTailBounds.theorem3
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Theorem 4
+      lean: StableBGWTailBounds.theorem4
+      module: StableBGWTailBounds.Statements
+      status: proved
+      note: >-
+        Aperiodic offspring law; the conditioning event has positive probability.
+    - source: Theorem 5
+      lean: StableBGWTailBounds.theorem5
+      module: StableBGWTailBounds.Statements
+      status: proved
+      note: >-
+        The generation u n / B_n is rounded up.
+    - source: Proposition 6
+      lean: StableBGWTailBounds.proposition6
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Corollary 7
+      lean: StableBGWTailBounds.corollary7_i, StableBGWTailBounds.corollary7_ii
+      module: StableBGWTailBounds.Statements
+      status: proved, (ii) in corrected form
+      note: >-
+        In (ii), η > 0 is fixed and the constants depend on it; the generation is rounded up.
+    - source: Proposition 8
+      lean: StableBGWTailBounds.proposition8
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Theorem 9
+      lean: StableBGWTailBounds.theorem9
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Proposition 10
+      lean: StableBGWTailBounds.proposition10
+      module: StableBGWTailBounds.Statements
+      status: proved
+      note: >-
+        For every offspring law.
+    - source: Lemma 11
+      lean: StableBGWTailBounds.lemma11
+      module: StableBGWTailBounds.Statements
+      status: proved
+      note: >-
+        For every offspring law.
+    - source: Theorem 12
+      lean: StableBGWTailBounds.theorem12
+      module: StableBGWTailBounds.BridgeStatements
+      status: proved
+      note: >-
+        Also asserts that the integral converges.
+    - source: Corollary 13
+      lean: StableBGWTailBounds.corollary13
+      module: StableBGWTailBounds.BridgeStatements
+      status: proved
+    - source: Remark 14
+      lean: StableBGWTailBounds.remark14_shift, StableBGWTailBounds.remark14_vervaat, StableBGWTailBounds.remark14_uniform, StableBGWTailBounds.remark14_uniformPoint, StableBGWTailBounds.remark14_tail, StableBGWTailBounds.remark14_brownian, StableBGWTailBounds.remark14_le, StableBGWTailBounds.remark14_optimal
+      module: StableBGWTailBounds.BridgeStatements
+      status: proved
+      note: >-
+        One declaration per claim.
+    - source: Lemma 15
+      lean: StableBGWTailBounds.lemma15_i, StableBGWTailBounds.lemma15_ii, StableBGWTailBounds.lemma15_iii
+      module: StableBGWTailBounds.Statements
+      status: proved
+      note: >-
+        An ancestor comes before its descendants in the orders.
+    - source: Proposition 16
+      lean: StableBGWTailBounds.proposition16
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Theorem 17
+      lean: StableBGWTailBounds.theorem17
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Proposition 18
+      lean: StableBGWTailBounds.proposition18
+      module: StableBGWTailBounds.BridgeStatements
+      status: proved
+      note: >-
+        Also asserts that the limit moment is finite.
+    - source: Corollary 19
+      lean: StableBGWTailBounds.corollary19
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Theorem 20
+      lean: StableBGWTailBounds.theorem20, StableBGWTailBounds.theorem20_graph
+      module: StableBGWTailBounds.Statements
+      status: proved in corrected form
+      note: >-
+        For n ≥ 2; maximum outdegree of the rooted tree, and maximum degree of the graph.
+    - source: Lemma 21
+      lean: StableBGWTailBounds.lemma21
+      module: StableBGWTailBounds.Statements
+      status: proved
+      note: >-
+        For both integer parts of n / B_n.
+    - source: Lemma 22
+      lean: StableBGWTailBounds.lemma22
+      module: StableBGWTailBounds.Statements
+      status: proved in corrected form
+      note: >-
+        With a constant that the paper omits.
+    - source: Lemma 23
+      lean: StableBGWTailBounds.lemma23
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Lemma 24
+      lean: StableBGWTailBounds.lemma24
+      module: StableBGWTailBounds.Statements
+      status: proved
+    - source: Remark 25
+      lean: StableBGWTailBounds.remark25_smallBall, StableBGWTailBounds.remark25_laplace, StableBGWTailBounds.remark25_limit, StableBGWTailBounds.remark25_optimal
+      module: StableBGWTailBounds.Statements
+      status: proved in corrected form, except its last sentence
+      note: >-
+        The bound is on a probability, with a constant. The optimality of α − 1 in Theorem 5 is not formalized.
+acknowledgements: >-
+  Lean, Mathlib and the random-trees library.

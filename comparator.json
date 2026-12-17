@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StableBGWTailBounds.theorem1",
+    "StableBGWTailBounds.theorem2",
+    "StableBGWTailBounds.theorem3",
+    "StableBGWTailBounds.theorem4",
+    "StableBGWTailBounds.theorem5",
+    "StableBGWTailBounds.theorem20_graph"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

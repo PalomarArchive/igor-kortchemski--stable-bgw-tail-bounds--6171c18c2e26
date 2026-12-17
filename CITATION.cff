@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: >-
+  To cite the formalization, cite this repository and identify the commit used;
+  to cite the mathematics, cite the paper listed under references.
+title: "Sub-exponential tail bounds for conditioned stable Bienaymé–Galton–Watson trees: Lean formalization"
+type: software
+authors:
+  - family-names: Kortchemski
+    given-names: Igor
+repository-code: https://github.com/igor-kortchemski/stable-bgw-tail-bounds
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - Mathlib
+  - formalization
+  - Bienaymé–Galton–Watson trees
+  - stable laws
+  - tail bounds
+  - non-crossing trees
+abstract: >-
+  Lean 4 formalization of the 25 numbered results of "Sub-exponential tail bounds
+  for conditioned stable Bienaymé–Galton–Watson trees" by Igor Kortchemski
+  (arXiv:1504.04358v2), four of them in corrected form; the last sentence of
+  Remark 25 is not formalized. The proofs use only the axioms propext,
+  Classical.choice and Quot.sound. Produced with AI assistance; the Lean kernel
+  checks the proofs.
+references:
+  - type: article
+    title: "Sub-exponential tail bounds for conditioned stable Bienaymé–Galton–Watson trees"
+    authors:
+      - family-names: Kortchemski
+        given-names: Igor
+    journal: Probability Theory and Related Fields
+    volume: 168
+    year: 2017
+    start: 1
+    end: 40
+    doi: 10.1007/s00440-016-0704-6
+    url: https://doi.org/10.1007/s00440-016-0704-6
