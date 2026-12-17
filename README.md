@@ -24,7 +24,8 @@ Let $\mu$ be a critical offspring law in the domain of attraction of a stable la
 $\alpha\in(1,2]$, with scaling sequence $(B_n)$, and let $\mathfrak t_n$ be a
 Bienaymé–Galton–Watson tree with offspring law $\mu$ conditioned on having $n$ vertices. The paper
 bounds the width, the height and the maximum outdegree of $\mathfrak t_n$, uniformly in $n$. Below,
-$C_1,C_2>0$ depend on $\mu$, on $(B_n)$ and on the exponents, but not on $n$, $u$ or $v$.
+$C_1,C_2>0$ depend on $\mu$, on $(B_n)$, on the exponents and, where they occur, on $M$ (Theorem 4)
+and $\eta$ (Theorem 5), but not on $n$, $u$ or $v$; in Theorem 20 they depend only on $c$.
 
 | Paper | Lean | Statement |
 | --- | --- | --- |
@@ -53,10 +54,11 @@ the [corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper)
 
 - **Proved in random-trees-lean, restated here in the paper's form:** Theorems 1, 2, 3, 5, 9 and
   17, Propositions 6 and 8, Corollary 7, and Lemmas 21 to 24.
-- **Adapted or assembled here from results of that library:** Theorem 4, Corollary 19,
-  Propositions 10, 16 and 18, and Lemmas 11 and 15.
-- **New here:** Theorems 12 and 20, Corollary 13, and Remarks 14 and 25, using the library's
-  stable processes, local limit theorems and bijection for non-crossing trees.
+- **Adapted or assembled here from results of that library:** Theorem 4, Corollary 19 (from
+  Theorem 4), Propositions 10, 16 and 18, Lemmas 11 and 15, and the first two claims of Remarks 14
+  and 25.
+- **New here:** Theorems 12 and 20, Corollary 13, and the other claims of Remarks 14 and 25, using
+  the library's stable processes, local limit theorems and bijection for non-crossing trees.
 
 ## Where to start
 
@@ -69,7 +71,8 @@ the [corrections to the paper](FORMALIZATION_REPORT.md#corrections-to-the-paper)
   [BridgeStatements.lean](StableBGWTailBounds/BridgeStatements.lean): all the statements.
 - [Defs.lean](StableBGWTailBounds/Defs.lean) and
   [BridgeDefs.lean](StableBGWTailBounds/BridgeDefs.lean): the definitions added here.
-- [Proofs/](StableBGWTailBounds/Proofs): one module per result (`Theorem12.lean`, `Theorem20.lean`, …).
+- [Proofs/](StableBGWTailBounds/Proofs): one module per result (`Theorem12.lean`, `Theorem20.lean`, …),
+  with auxiliary modules and modules that transfer results from the library.
 
 ## Verify
 
@@ -108,9 +111,10 @@ cloned folder in VS Code with the Lean 4 extension.
 The formalization was produced with AI assistance under the direction of Igor Kortchemski, the
 author of the paper: Claude Code coordinated agents from the Claude, Kimi and GPT model families,
 which wrote and audited the proofs. The author approved the 39 statements before any proof was
-written; they were then fixed, and every proof was checked against them. The proofs of the main
-results and of every corrected statement were audited by an agent that had not written them. The
-Lean kernel checks the proofs; no human line-by-line review of the proofs is claimed.
+written; they were then fixed, and every proof was checked against them. The proofs of Theorems 1 to
+5, 9, 12, 17 and 20, of Corollary 13, of Remarks 14 and 25 and of every corrected statement were
+audited by an agent that had not written them. The Lean kernel checks the proofs; no human
+line-by-line review of the proofs is claimed.
 
 ## License and citation
 

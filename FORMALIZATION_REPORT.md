@@ -40,26 +40,29 @@ library results. "New": the main argument is written for this formalization.
 | Lemma 11 | `lem:shifts` | `lemma11` | assembled | for every offspring law |
 | Theorem 12 | `thm:Xbr` | `theorem12` | new (D5) | with the convergence of the integral |
 | Corollary 13 | `cor:Xbr` | `corollary13` | new | as printed |
-| Remark 14 | `rem:rayleigh` | `remark14_shift`, `remark14_vervaat`, `remark14_uniform`, `remark14_uniformPoint`, `remark14_tail`, `remark14_brownian`, `remark14_le`, `remark14_optimal` | new | one statement per claim |
+| Remark 14 | `rem:rayleigh` | `remark14_shift`, `remark14_vervaat`, `remark14_uniform`, `remark14_uniformPoint`, `remark14_tail`, `remark14_brownian`, `remark14_le`, `remark14_optimal` | `_shift` imported, `_vervaat` adapted, the others new | one statement per claim |
 | Lemma 15 | `lem:cod` | `lemma15_i`, `lemma15_ii`, `lemma15_iii` | assembled | as printed, with the order convention of D3 |
 | Proposition 16 | `prop:RW` | `proposition16` | assembled | with `ζ_j` almost surely finite |
 | Theorem 17 | `thm:coding` | `theorem17` | imported | as printed |
 | Proposition 18 | none | `proposition18` | assembled | with the limit moment finite |
-| Corollary 19 | `cor:cor1` | `corollary19` | adapted | as printed |
+| Corollary 19 | `cor:cor1` | `corollary19` | adapted, from `theorem4` | as printed |
 | Theorem 20 | `thm:nc` | `theorem20`, `theorem20_graph` | new (D6) | corrected: `n ≥ 2`; outdegree and graph degree |
 | Lemma 21 | `lem:pB` | `lemma21` | imported | for both integer parts of `n / B_n` |
 | Lemma 22 | `lem:sb` | `lemma22` | imported | corrected: constant `C` |
 | Lemma 23 | `lem:exp` | `lemma23` | imported | as printed |
 | Lemma 24 | `lem:inflame` | `lemma24` | imported | as printed |
-| Remark 25 | `rem:CK` | `remark25_smallBall`, `remark25_laplace`, `remark25_limit`, `remark25_optimal` | new | corrected: a probability, with a constant; last sentence not formalized |
+| Remark 25 | `rem:CK` | `remark25_smallBall`, `remark25_laplace`, `remark25_limit`, `remark25_optimal` | `_smallBall`, `_laplace` adapted, the others new | corrected: a probability, with a constant; last sentence not formalized |
 
 For the imported lemmas 22 to 24, the passage from the library's normalizing sequence to the paper's
-$B'$ is proved here (`Proofs/SizeScale.lean`).
+$B'$ is proved here (`Proofs/SizeScale.lean`). More generally, where an imported or adapted result
+uses this project's own definitions, their identification with the library's objects is proved here
+(`TreeTransfer`, `WalkTransfer`, `CodingTransfer`, `ForestTransfer` and `SurvivingTransfer` in
+`Proofs/`).
 
 ## Definitions and encoding
 
 - **E1. Offspring law.** `StableDomain μ α B`: `μ` is a critical law on the nonnegative integers with
-  $\mu(1)\ne1$, $1<\alpha\le2$, `B` is nondecreasing and positive, and $W_n/B_n$ converges in law to
+  $\mu(1)\ne1$, $1<\alpha\le2$, `B` is nondecreasing, with $B_n>0$ for $n\ge1$, and $W_n/B_n$ converges in law to
   a variable $Y_\alpha$ with $E[e^{-\lambda Y_\alpha}]=e^{\lambda^\alpha}$. For critical $\mu$, the
   condition $\mu(1)\neq1$ is the paper's $\mu(0)+\mu(1)<1$.
 - **E2. Trees and conditioning.** Finite plane trees carry the measure `bgwLaw μ`, with mass
@@ -106,7 +109,7 @@ Statements:
 3. **Corollary 7(ii):** $\eta>0$ is not introduced; the constants depend on it.
 4. **Remark 25:** the bound is on the probability $P_\mu(p_nZ_n\le x\mid Z_n>0)$, with a constant.
 
-Unnumbered displays and proofs (not formalized as separate statements):
+Unnumbered definitions, displays and proofs (not formalized as separate statements):
 
 5. Equation (1) and the display after it: the height is multiplied by $B_n/n$, not $n/B_n$.
 6. Lower tail of the height after Theorem 2: holds for $n\ge2$.
@@ -115,6 +118,13 @@ Unnumbered displays and proofs (not formalized as separate statements):
 9. Proofs of Theorems 4, 9, 12 and 20 and of Lemma 23: repairs are needed (small $n$; one more event
    in the case analysis; the limit of the last passage time; the outdegree of the root; an integral
    inequality stated for exponents at least 1). The results hold.
+10. Definition of $M(z)$ before Lemma 22: it must count the children of strict ancestors of $z$
+    that are not on the path from the root to $z$; as printed it also counts $z$. The Lean definition
+    (`branchCount`) is the corrected one.
+11. Proof of Lemma 24: the exponent of $t$ obtained is $\gamma(\alpha-1-\varepsilon)$, not $\gamma$. The
+    lemma holds.
+
+Misprints that affect no statement are not listed.
 
 ## Verification
 
@@ -131,5 +141,6 @@ Checks made in December 2026 on the Lean sources of this candidate:
 - **Not run:** the CI workflow and the official Palomar preflight.
 - **Review:** independent fidelity reviews by agents covering all 39 statements, and blind read-backs of
   Theorems 1 to 5, 9, 12, 17 and 20 and of Corollary 13; after the proofs, an audit by an agent that had
-  not written them of the main results, of Remarks 14 and 25 and of every corrected statement. These are
+  not written them, covering Theorems 1 to 5, 9, 12, 17 and 20, Corollary 13, Remarks 14 and 25 and
+  every corrected statement. These are
   not human peer review, and no human line-by-line review of the proofs is claimed.
