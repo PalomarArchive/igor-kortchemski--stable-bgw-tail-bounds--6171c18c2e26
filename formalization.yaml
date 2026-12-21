@@ -19,9 +19,11 @@ project:
     that depend on M (Theorem 4). For u ≥ η > 0 and 0 < γ < α−1, generation
     u n/B_n, rounded up, is nonempty with fewer than v B_n vertices with
     probability at most C₁ v^γ, with a constant that depends on η and γ
-    (Theorem 5). The maximum degree of a uniform non-crossing tree with n ≥ 2
-    vertices is within c log₃ log₃ n of log₃ n + log₃ log₃ n, for every c > 0,
-    with explicit orders for both error probabilities (Theorem 20). The
+    (Theorem 5). For every n ≥ 2, Theorem 20 gives explicit upper and lower
+    tail bounds for the maximum degree of a uniform non-crossing tree on n
+    vertices. For each fixed c > 0, the thresholds define a window of radius
+    c log₃ log₃ n about log₃ n + log₃ log₃ n when n > 3. The probability that
+    the maximum degree lies in this window tends to one as n → ∞. The
     repository also proves the other numbered results, among them the law of the
     supremum of the stable bridge (Theorem 12) and its tail (Corollary 13).
   authors:

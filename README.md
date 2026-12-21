@@ -40,11 +40,21 @@ and $\eta$ (Theorem 5), but not on $n$, $u$ or $v$; in Theorem 20 they depend on
 | Theorem 12 | [`theorem12`](StableBGWTailBounds/BridgeStatements.lean#L42) | explicit integral formula for the law of the supremum of the stable bridge |
 | Corollary 13 | [`corollary13`](StableBGWTailBounds/BridgeStatements.lean#L49) | asymptotic equivalent of its tail, for $\alpha<2$ |
 | Theorem 17 | [`theorem17`](StableBGWTailBounds/Statements.lean#L193) | tails of the maxima of the lexicographical, reverse-lexicographical and breadth-first coding paths |
-| Theorem 20, corrected | [`theorem20`](StableBGWTailBounds/Statements.lean#L213), [`theorem20_graph`](StableBGWTailBounds/Statements.lean#L225) | the maximum degree of a uniform non-crossing tree with $n\ge2$ vertices is concentrated at $\log_3n+\log_3\log_3n$, up to $c\log_3\log_3n$ |
+| Theorem 20, corrected | [`theorem20`](StableBGWTailBounds/Statements.lean#L213), [`theorem20_graph`](StableBGWTailBounds/Statements.lean#L225) | upper and lower tail bounds for the maximum degree of a uniform non-crossing tree on $n\ge2$ vertices |
 
-Theorem 20 is stated for $n\ge1$ in the paper, but $\log_3\log_3 1$ is not defined; it is proved for
-$n\ge2$, for the maximum outdegree of the tree rooted at its first vertex and for the maximum degree
-of the graph. Lemma 22 is proved with a constant that the paper omits, Corollary 7(ii) with $\eta>0$
+The paper states Theorem 20 for $n\ge1$, but $\log_3\log_3 1$ is undefined. For $n\ge2$, let
+$L=\log_3 n$, $m=L+\log_3 L$ and $r=c\log_3 L$, where $c>0$. Let $D$ denote either the maximum degree
+of the graph or the maximum outdegree of the tree rooted at its first vertex. In each case we prove
+
+$$
+P(D\ge m+r)\le C_1 L^{-c},\qquad P(D\le m-r)\le C_1\exp(-C_2 L^c).
+$$
+
+The thresholds reverse at $n=2$ and coincide at $n=3$. For $n>3$ they bound a window of radius
+$r$ about $m$. For each fixed $c>0$, the probability that $D$ lies in this window tends to one
+as $n\to\infty$.
+
+Lemma 22 is proved with a constant that the paper omits, Corollary 7(ii) with $\eta>0$
 fixed, and Remark 25 with a probability and a constant instead of an expectation and no constant. In
 Theorem 5 and Corollary 7 the level $un/B_n$ is rounded up. Aperiodicity of $\mu$, a standing
 assumption of the paper, is assumed only in Theorem 4, Proposition 18 and Corollary 19. The one claim
